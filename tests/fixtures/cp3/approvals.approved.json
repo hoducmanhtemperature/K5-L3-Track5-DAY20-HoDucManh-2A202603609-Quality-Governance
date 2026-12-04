@@ -1,0 +1,17 @@
+[
+  {
+    "consumer_id": "revenue_dashboard",
+    "to_version": "2.0.0",
+    "candidate_sha256": "b48517a4f2a45311ef36d30e7a86942dfc51169222c18510465b38e60d81802b"
+  },
+  {
+    "consumer_id": "cancel_training_set",
+    "to_version": "2.0.0",
+    "candidate_sha256": "b48517a4f2a45311ef36d30e7a86942dfc51169222c18510465b38e60d81802b"
+  },
+  {
+    "consumer_id": "orders_agent",
+    "to_version": "2.0.0",
+    "candidate_sha256": "b48517a4f2a45311ef36d30e7a86942dfc51169222c18510465b38e60d81802b"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "customer_id": "C-0042",
+    "full_name": "Khách mẫu 0",
+    "email": "northern@orders.invalid",
+    "phone": "0901234567",
+    "national_id": "001000000000",
+    "region": "NORTH",
+    "segment": "retail"
+  },
+  {
+    "customer_id": "C-0043",
+    "full_name": "Khách mẫu 1",
+    "email": "central@orders.invalid",
+    "phone": "0911234567",
+    "national_id": "001000000001",
+    "region": "CENTRAL",
+    "segment": "retail"
+  },
+  {
+    "customer_id": "C-0044",
+    "full_name": "Khách mẫu 2",
+    "email": "southern@orders.invalid",
+    "phone": "0921234567",
+    "national_id": "001000000002",
+    "region": "SOUTH",
+    "segment": "retail"
+  }
+]

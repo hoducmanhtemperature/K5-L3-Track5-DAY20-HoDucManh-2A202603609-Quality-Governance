@@ -1,0 +1,13 @@
+owner: orders_owner
+steward: orders_steward
+custodian: platform_custodian
+dpo: privacy_officer
+change_raci:
+  orders_owner: A
+  orders_steward: R
+  platform_custodian: R
+  privacy_officer: C
+consumers:
+  - {id: revenue_dashboard, approval_required: true, raci: C}
+  - {id: cancel_training_set, approval_required: true, raci: C}
+  - {id: orders_agent, approval_required: true, raci: C}

@@ -1,0 +1,16 @@
+{"id":"value-01","value":"hanh@office.invalid","type":"EMAIL"}
+{"id":"value-02","value":"sam+shop@x.invalid","type":"EMAIL"}
+{"id":"value-03","value":"a.b@ops.example","type":"EMAIL"}
+{"id":"value-04","value":"n@a.vn","type":"EMAIL"}
+{"id":"value-05","value":"0909123456","type":"PHONE"}
+{"id":"value-06","value":"+84 912 345 678","type":"PHONE"}
+{"id":"value-07","value":"098.123.4567","type":"PHONE"}
+{"id":"value-08","value":"03-1234-5678","type":"PHONE"}
+{"id":"value-09","value":"ORD-0909123456","type":null}
+{"id":"value-10","value":"240000","type":null}
+{"id":"value-11","value":"1900 6868","type":null}
+{"id":"value-12","value":"70000","type":null}
+{"id":"value-13","value":"00100000001","type":null}
+{"id":"value-14","value":"landline@","type":null}
+{"id":"value-15","value":"0212345678","type":null}
+{"id":"value-16","value":"+1 415 555 0134","type":null}

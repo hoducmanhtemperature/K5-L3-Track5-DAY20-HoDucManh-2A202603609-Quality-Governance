@@ -1,0 +1,12 @@
+.venv*/
+.work/
+runs/
+.cache/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.sqlite
+*.duckdb
+*.duckdb.wal
+.env
+results/stretch/*.png

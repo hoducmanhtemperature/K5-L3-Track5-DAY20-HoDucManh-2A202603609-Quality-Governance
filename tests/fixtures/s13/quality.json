@@ -1,0 +1,8 @@
+{
+  "rules": [
+    {"rule_id": "Q03", "dimension": "completeness", "pass_rate": 98.25, "eligible_count": 400},
+    {"rule_id": "Q01", "dimension": "accuracy", "pass_rate": 100.0, "eligible_count": 412},
+    {"rule_id": "Q\"07", "dimension": "validity", "pass_rate": null, "eligible_count": 0}
+  ],
+  "finished_at": "2026-12-04T01:30:00Z"
+}

@@ -1,0 +1,15 @@
+{
+  "change_raci": {"orders_owner": "A", "orders_steward": "R", "platform_custodian": "R", "privacy_officer": "C"},
+  "bad_raci": {"orders_owner": "A", "orders_steward": "A", "platform_custodian": "R"},
+  "escalation": [
+    {"severity": "SEV1", "decider": "orders_owner", "exception_approver": "data_council", "respond_minutes": 30},
+    {"severity": "SEV2", "decider": "orders_steward", "exception_approver": "orders_owner", "respond_minutes": 240},
+    {"severity": "SEV3", "decider": "orders_steward", "exception_approver": "orders_steward", "respond_minutes": 1440}
+  ],
+  "consumers": [
+    {"id": "revenue_dashboard", "columns": ["amount_vnd", "status"]},
+    {"id": "cancel_training_set", "columns": ["status", "ship_distance"]},
+    {"id": "orders_agent", "columns": ["status"]}
+  ],
+  "incident": {"id": "INC-20", "severity": "SEV1", "detected_at": "2026-12-04T07:10:00Z", "columns": ["ship_distance"], "pii": false}
+}

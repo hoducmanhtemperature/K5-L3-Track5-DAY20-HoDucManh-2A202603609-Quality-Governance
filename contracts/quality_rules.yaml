@@ -1,0 +1,6 @@
+- {rule_id: Q01, dimension: accuracy, scope: order_sequence, threshold: 100, severity: ERROR, action: HOLD}
+- {rule_id: Q02, dimension: consistency, scope: order_cutoff, threshold: 100, severity: ERROR, action: HOLD}
+- {rule_id: Q03, dimension: completeness, scope: receipt, threshold: 100, severity: ERROR, action: QUARANTINE}
+- {rule_id: Q04, dimension: validity, scope: receipt, threshold: 100, severity: ERROR, action: QUARANTINE}
+- {rule_id: Q05, dimension: uniqueness, scope: order_sequence, threshold: 100, severity: WARN, action: WARN}
+- {rule_id: Q06, dimension: timeliness, scope: receipt, threshold: 95, severity: WARN, action: WARN}

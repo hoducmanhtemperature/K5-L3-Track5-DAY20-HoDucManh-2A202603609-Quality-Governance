@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:t2d19:manifest:1.0.0",
+  "title": "Manifest tái lập training set Day 19",
+  "type": "object",
+  "required": [
+    "manifest_version",
+    "run_id",
+    "as_of_batch",
+    "inputs",
+    "code_commit",
+    "code_sha256",
+    "feature_spec_version",
+    "split_rule",
+    "row_count",
+    "split_counts",
+    "label_counts",
+    "dataset_sha256",
+    "rejects",
+    "tables"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "manifest_version": {
+      "const": "1.0.0"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of_batch": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "table",
+              "format",
+              "locator",
+              "delta_version"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "table": {
+                "const": "silver.orders"
+              },
+              "format": {
+                "const": "delta"
+              },
+              "locator": {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[^:\\\\]+$"
+              },
+              "delta_version": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,18})$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "table",
+              "format",
+              "locator",
+              "snapshot_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "table": {
+                "const": "silver.orders"
+              },
+              "format": {
+                "const": "iceberg"
+              },
+              "locator": {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[^:\\\\]+$"
+              },
+              "snapshot_id": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            }
+          }
+        ]
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "format": {
+                "const": "delta"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "format": {
+                "const": "iceberg"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      ]
+    },
+    "code_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "code_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "feature_spec_version": {
+      "const": "day19-v1"
+    },
+    "split_rule": {
+      "const": {
+        "salt": "day19-v1",
+        "formula": "int(sha256(f'{salt}:{order_id}').hexdigest()[:8],16)%10",
+        "train": [
+          0,
+          7
+        ],
+        "validation": [
+          8,
+          9
+        ]
+      }
+    },
+    "row_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "split_counts": {
+      "type": "object",
+      "required": [
+        "train",
+        "validation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "train": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "validation": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "label_counts": {
+      "type": "object",
+      "required": [
+        "0",
+        "1"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "0": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "1": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "dataset_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rejects": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "missing_order_id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bad_day": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bad_seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bad_amount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bad_status": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "tables": {
+      "const": [
+        {
+          "table": "bronze.order_receipts",
+          "grain": "receipt",
+          "primary_key": [
+            "ingest_id"
+          ]
+        },
+        {
+          "table": "silver.orders",
+          "grain": "order",
+          "primary_key": [
+            "order_id"
+          ]
+        },
+        {
+          "table": "gold.daily_paid_revenue",
+          "grain": "order_day",
+          "primary_key": [
+            "order_day"
+          ]
+        }
+      ]
+    }
+  }
+}

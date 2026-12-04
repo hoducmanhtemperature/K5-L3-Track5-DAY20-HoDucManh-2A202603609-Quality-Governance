@@ -1,0 +1,513 @@
+{
+  "scopes": {
+    "Q01": [
+      {
+        "unit_id": "q01-ok",
+        "order_id": "q01-ok",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q01-wrong",
+        "order_id": "q01-wrong",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q01-unmatched",
+        "order_id": "q01-unmatched",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      }
+    ],
+    "Q02": [
+      {
+        "unit_id": "q02-ok",
+        "order_id": "q02-ok",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q02-drift",
+        "order_id": "q02-drift",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q02-cutoff",
+        "order_id": "q02-cutoff",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      }
+    ],
+    "Q03": [
+      {
+        "unit_id": "q03-ok",
+        "order_id": "q03-ok",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q03-null",
+        "order_id": "q03-null",
+        "source_seq": 1,
+        "customer_id": null,
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q03-blank",
+        "order_id": "q03-blank",
+        "source_seq": 1,
+        "customer_id": "  ",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      }
+    ],
+    "Q04": [
+      {
+        "unit_id": "q04-refunded",
+        "order_id": "q04-refunded",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "refunded",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q04-negative",
+        "order_id": "q04-negative",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": -1,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q04-string",
+        "order_id": "q04-string",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": null,
+        "amount_is_integer": false,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q04-status",
+        "order_id": "q04-status",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "shipped?",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      }
+    ],
+    "Q05": [
+      {
+        "unit_id": "O-1042/42",
+        "order_id": "O-1042",
+        "source_seq": 42,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "O-1042/42",
+        "order_id": "O-1042",
+        "source_seq": 42,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "O-1043/5",
+        "order_id": "O-1043",
+        "source_seq": 5,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      }
+    ],
+    "Q06": [
+      {
+        "unit_id": "q06-00",
+        "order_id": "q06-00",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-01",
+        "order_id": "q06-01",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-02",
+        "order_id": "q06-02",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-03",
+        "order_id": "q06-03",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-04",
+        "order_id": "q06-04",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-05",
+        "order_id": "q06-05",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-06",
+        "order_id": "q06-06",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-07",
+        "order_id": "q06-07",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-08",
+        "order_id": "q06-08",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-09",
+        "order_id": "q06-09",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-10",
+        "order_id": "q06-10",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-11",
+        "order_id": "q06-11",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-12",
+        "order_id": "q06-12",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-13",
+        "order_id": "q06-13",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-14",
+        "order_id": "q06-14",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-15",
+        "order_id": "q06-15",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-16",
+        "order_id": "q06-16",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-17",
+        "order_id": "q06-17",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-boundary",
+        "order_id": "q06-boundary",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:55:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      },
+      {
+        "unit_id": "q06-late",
+        "order_id": "q06-late",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:55:01Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      }
+    ]
+  },
+  "ledger": [
+    {
+      "order_id": "q01-ok",
+      "source_seq": 1,
+      "amount_vnd": 240000
+    },
+    {
+      "order_id": "q01-wrong",
+      "source_seq": 1,
+      "amount_vnd": 240001
+    }
+  ],
+  "snapshot": [
+    {
+      "order_id": "q02-ok",
+      "status": "paid",
+      "cutoff_utc": "2026-12-03T02:00:00Z"
+    },
+    {
+      "order_id": "q02-drift",
+      "status": "pending",
+      "cutoff_utc": "2026-12-03T02:00:00Z"
+    },
+    {
+      "order_id": "q02-cutoff",
+      "status": "paid",
+      "cutoff_utc": "2026-12-03T01:00:00Z"
+    }
+  ]
+}

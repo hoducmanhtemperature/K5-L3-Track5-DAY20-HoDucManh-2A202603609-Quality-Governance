@@ -1,0 +1,5 @@
+# Image chỉ cần pyproject.toml, uv.lock và .python-version; phần còn lại gắn vào lúc chạy.
+*
+!pyproject.toml
+!uv.lock
+!.python-version

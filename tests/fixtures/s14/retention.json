@@ -1,0 +1,25 @@
+{
+  "contract": {
+    "apiVersion": "v3.2.0",
+    "kind": "DataContract",
+    "slaProperties": [
+      {"property": "retention", "value": 3, "unit": "y", "element": "customers"},
+      {"property": "retention", "value": 30, "unit": "d", "element": "quarantine.orders"},
+      {"property": "latency", "value": 4, "unit": "h"}
+    ]
+  },
+  "bad_unit_contract": {"slaProperties": [{"property": "retention", "value": 2, "unit": "fortnight"}]},
+  "now": "2026-12-04T00:00:00Z",
+  "assets": [
+    {"id": "customers_2023", "kind": "personal", "created_at": "2023-11-01T00:00:00Z", "retention_days": 1095, "legal_hold": false},
+    {"id": "customers_2024", "kind": "personal", "created_at": "2024-06-01T00:00:00Z", "retention_days": 1095, "legal_hold": false},
+    {"id": "dispute_2022", "kind": "personal", "created_at": "2022-01-10T00:00:00Z", "retention_days": 1095, "legal_hold": true},
+    {"id": "quarantine_old", "kind": "personal", "created_at": "2026-10-01T00:00:00Z", "retention_days": 30, "legal_hold": false},
+    {"id": "agent_cache", "kind": "personal", "created_at": "2026-11-01T00:00:00Z", "retention_days": null, "legal_hold": false},
+    {"id": "daily_revenue", "kind": "aggregate", "created_at": "2025-01-01T00:00:00Z", "retention_days": null, "legal_hold": false},
+    {"id": "breach_inc19", "kind": "breach_record", "created_at": "2021-05-01T00:00:00Z", "remediated_at": "2021-06-15T00:00:00Z", "retention_days": 1826, "legal_hold": false},
+    {"id": "breach_inc20", "kind": "breach_record", "created_at": "2026-12-01T00:00:00Z", "remediated_at": "2026-12-03T00:00:00Z", "retention_days": 365, "legal_hold": false},
+    {"id": "breach_open", "kind": "breach_record", "created_at": "2026-12-02T00:00:00Z", "remediated_at": null, "retention_days": 1826, "legal_hold": false}
+  ],
+  "holidays": ["2026-12-31", "2027-01-01"]
+}

@@ -1,0 +1,4 @@
+{"order_id":"O-1044","customer_id":"C-0042","order_status":"pending","amount_vnd":240000,"currency":"VND"}
+{"order_id":"O-1042","customer_id":"C-0042","order_status":"paid","amount_vnd":240000,"currency":"VND"}
+{"order_id":"O-1046","customer_id":"C-0042","order_status":"cancelled","amount_vnd":240000,"currency":"VND"}
+{"order_id":"O-1047","customer_id":"C-0042","order_status":"refunded","amount_vnd":240000,"currency":"VND"}

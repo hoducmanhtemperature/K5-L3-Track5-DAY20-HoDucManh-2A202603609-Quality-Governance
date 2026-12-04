@@ -1,0 +1,16 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: customers
+name: customers
+version: 1.0.0
+schema:
+  - name: customers
+    logicalType: object
+    properties:
+      - {name: customer_id, logicalType: string, required: true, primaryKey: true, classification: internal}
+      - {name: full_name, logicalType: string, classification: restricted}
+      - {name: email, logicalType: string, classification: restricted}
+      - {name: phone, logicalType: string, classification: restricted}
+      - {name: national_id, logicalType: string, classification: restricted}
+      - {name: region, logicalType: string, classification: public}
+      - {name: segment, logicalType: string, classification: internal}

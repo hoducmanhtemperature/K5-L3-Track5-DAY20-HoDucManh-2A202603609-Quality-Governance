@@ -1,0 +1,68 @@
+{
+  "manifest_version": "1.0.0",
+  "run_id": "9b7f7fdf-d7fc-4ad5-8d52-652cb5c1ad15",
+  "as_of_batch": 10,
+  "inputs": [
+    {
+      "table": "silver.orders",
+      "format": "delta",
+      "locator": ".work/delta",
+      "delta_version": "14"
+    },
+    {
+      "table": "silver.orders",
+      "format": "iceberg",
+      "locator": ".work/iceberg",
+      "snapshot_id": "7051234567890123456"
+    }
+  ],
+  "code_commit": "1111111111111111111111111111111111111111",
+  "code_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+  "feature_spec_version": "day19-v1",
+  "split_rule": {
+    "salt": "day19-v1",
+    "formula": "int(sha256(f'{salt}:{order_id}').hexdigest()[:8],16)%10",
+    "train": [
+      0,
+      7
+    ],
+    "validation": [
+      8,
+      9
+    ]
+  },
+  "row_count": 880,
+  "split_counts": {
+    "train": 704,
+    "validation": 176
+  },
+  "label_counts": {
+    "0": 704,
+    "1": 176
+  },
+  "dataset_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+  "rejects": {},
+  "tables": [
+    {
+      "table": "bronze.order_receipts",
+      "grain": "receipt",
+      "primary_key": [
+        "ingest_id"
+      ]
+    },
+    {
+      "table": "silver.orders",
+      "grain": "order",
+      "primary_key": [
+        "order_id"
+      ]
+    },
+    {
+      "table": "gold.daily_paid_revenue",
+      "grain": "order_day",
+      "primary_key": [
+        "order_day"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "manifest_version": "1.0.0",
+  "run_id": "9b7f7fdf-d7fc-4ad5-8d52-652cb5c1ad15",
+  "as_of_batch": 10,
+  "inputs": [
+    {
+      "table": "bronze.order_receipts",
+      "format": "delta",
+      "locator": ".work/delta",
+      "delta_version": "14"
+    },
+    {
+      "table": "bronze.order_receipts",
+      "format": "iceberg",
+      "locator": ".work/iceberg",
+      "snapshot_id": "7051234567890123456"
+    }
+  ],
+  "code_commit": "1111111111111111111111111111111111111111",
+  "code_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+  "feature_spec_version": "1.0.0",
+  "split_rule": {
+    "salt": "t2d19",
+    "formula": "crc32(order_id + salt) % 100"
+  },
+  "row_count": 880,
+  "split_counts": {
+    "train": 704,
+    "validation": 88,
+    "test": 88
+  },
+  "label_counts": {
+    "0": 704,
+    "1": 176
+  },
+  "dataset_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+  "rejects": {},
+  "tables": [
+    {
+      "table": "bronze.order_receipts",
+      "grain": "receipt",
+      "primary_key": [
+        "ingest_id"
+      ]
+    }
+  ]
+}

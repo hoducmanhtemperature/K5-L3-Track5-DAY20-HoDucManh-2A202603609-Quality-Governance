@@ -1,0 +1,27 @@
+[
+  {
+    "principal_id": "agent_north",
+    "role": "agent",
+    "region": "NORTH"
+  },
+  {
+    "principal_id": "agent_central",
+    "role": "agent",
+    "region": "CENTRAL"
+  },
+  {
+    "principal_id": "agent_south",
+    "role": "agent",
+    "region": "SOUTH"
+  },
+  {
+    "principal_id": "analyst",
+    "role": "analyst",
+    "region": null
+  },
+  {
+    "principal_id": "steward",
+    "role": "steward",
+    "region": null
+  }
+]

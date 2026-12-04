@@ -1,0 +1,21 @@
+{
+  "freshness": {
+    "checked_at": "2026-12-03T08:20:00+07:00",
+    "latest_published_at": "2026-12-03T08:01:00+07:00"
+  },
+  "volume": {
+    "history": [940, 984, 1020],
+    "observed": 260,
+    "normal": 1000
+  },
+  "distribution": {
+    "history": [
+      {"paid": 22, "pending": 70, "cancelled": 8},
+      {"paid": 23, "pending": 69, "cancelled": 8},
+      {"paid": 21, "pending": 71, "cancelled": 8}
+    ],
+    "observed": {"paid": 4, "pending": 88, "cancelled": 8},
+    "normal": {"paid": 220, "pending": 700, "cancelled": 80}
+  },
+  "slo": {"good": 199, "total": 200, "target": 0.99}
+}

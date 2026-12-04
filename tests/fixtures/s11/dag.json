@@ -1,0 +1,10 @@
+{
+  "dag_id": "n20_orders_daily",
+  "logical_date": "2026-12-04T00:00:00Z",
+  "tasks": [
+    {"task_id": "ingest_orders", "inputs": ["source.orders"], "outputs": ["bronze.order_events"]},
+    {"task_id": "normalize_orders", "inputs": ["bronze.order_events"], "outputs": ["silver.orders"]},
+    {"task_id": "publish_gold", "inputs": ["silver.orders"], "outputs": ["gold.daily_revenue"]},
+    {"task_id": "serve_orders_agent", "inputs": ["silver.orders"], "outputs": ["serving.orders_agent"]}
+  ]
+}

@@ -1,0 +1,107 @@
+name: t2d20
+services:
+  db:
+    profiles: [marquez]
+    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+    environment:
+      POSTGRES_DB: marquez
+      POSTGRES_USER: marquez
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    mem_limit: 384m
+    pids_limit: 96
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -U, marquez, -d, marquez]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    profiles: [marquez]
+    image: marquezproject/marquez:0.51.1@sha256:0721c976cff17d8b14f7949d85d6dac9c7ea37cb9fe857caa19833730fcb1a50
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MARQUEZ_CONFIG: /etc/marquez/lab.yml
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      JAVA_OPTS: -Xmx640m -XX:ActiveProcessorCount=2
+    mem_limit: 1024m
+    pids_limit: 128
+    volumes:
+      - ./infra/marquez.yml:/etc/marquez/lab.yml:ro
+    ports:
+      - 127.0.0.1:${LAB_MARQUEZ_API_PORT:-29201}:5000
+      - 127.0.0.1:${LAB_MARQUEZ_ADMIN_PORT:-29202}:5001
+    healthcheck:
+      test: [CMD, curl, -fsS, "http://127.0.0.1:5001/healthcheck"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+  web:
+    profiles: [marquez]
+    image: marquezproject/marquez-web:0.51.1@sha256:7312112ca0e611b0a37b00d3da6a677485ae4a97622b23d3ae24d849a927868b
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      MARQUEZ_HOST: api
+      MARQUEZ_PORT: 5000
+      WEB_PORT: 3000
+      REACT_APP_ADVANCED_SEARCH: "false"
+    mem_limit: 256m
+    pids_limit: 96
+    ports:
+      - 127.0.0.1:${LAB_MARQUEZ_WEB_PORT:-29203}:3000
+    healthcheck:
+      test: [CMD, node, -e, "require('http').get('http://127.0.0.1:3000/', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  pushgateway:
+    profiles: [obs]
+    image: prom/pushgateway:v1.11.4@sha256:91a56b89b97dd8a5e1e4fa8b5bbbd86dd57a87a2a3cee3a3ce3368b40ef158ef
+    mem_limit: 128m
+    pids_limit: 64
+    ports:
+      - 127.0.0.1:${LAB_PUSHGATEWAY_PORT:-29204}:9091
+    healthcheck:
+      test: [CMD, wget, -qO-, "http://127.0.0.1:9091/-/ready"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  prometheus:
+    profiles: [obs]
+    image: prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
+    depends_on:
+      pushgateway:
+        condition: service_healthy
+    command: [--config.file=/etc/prometheus/lab.yml, --storage.tsdb.retention.time=2d]
+    mem_limit: 384m
+    pids_limit: 96
+    volumes:
+      - ./infra/prometheus.yml:/etc/prometheus/lab.yml:ro
+    ports:
+      - 127.0.0.1:${LAB_PROMETHEUS_PORT:-29205}:9090
+    healthcheck:
+      test: [CMD, wget, -qO-, "http://127.0.0.1:9090/-/ready"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  lab:
+    # Môi trường Python của lab đóng gói sẵn (Dockerfile). Repo gắn vào /lab, kết quả ghi thẳng ra máy.
+    #   docker compose build lab
+    #   docker compose run --rm lab python run.py all
+    profiles: [lab]
+    build: .
+    image: t2d20-lab:local
+    user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
+    environment:
+      LLM_MODE: ${LLM_MODE:-mock}
+      LAB_MARQUEZ_URL: http://api:5000
+    volumes:
+      - .:/lab
+    mem_limit: 2048m
+    pids_limit: 256
+volumes:
+  pgdata:

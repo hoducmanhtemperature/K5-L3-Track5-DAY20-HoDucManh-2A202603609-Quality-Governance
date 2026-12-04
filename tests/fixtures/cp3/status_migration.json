@@ -1,0 +1,15 @@
+{
+  "from_version": "1.4.0",
+  "to_version": "2.0.0",
+  "aliases": {
+    "status": "order_status"
+  },
+  "values": {
+    "status": {
+      "pending": "pending",
+      "paid": "paid",
+      "cancelled": "cancelled",
+      "refunded": "refunded"
+    }
+  }
+}

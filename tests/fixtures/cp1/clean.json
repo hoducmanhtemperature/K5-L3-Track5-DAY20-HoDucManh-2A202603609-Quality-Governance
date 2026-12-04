@@ -1,0 +1,108 @@
+{
+  "scopes": {
+    "Q01": [
+      {
+        "unit_id": "q01-ok",
+        "order_id": "q01-ok",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      }
+    ],
+    "Q02": [
+      {
+        "unit_id": "q02-ok",
+        "order_id": "q02-ok",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      }
+    ],
+    "Q03": [
+      {
+        "unit_id": "q03-ok",
+        "order_id": "q03-ok",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      }
+    ],
+    "Q04": [
+      {
+        "unit_id": "q04-ok",
+        "order_id": "q04-ok",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      }
+    ],
+    "Q05": [
+      {
+        "unit_id": "q05-ok",
+        "order_id": "q05-ok",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      }
+    ],
+    "Q06": [
+      {
+        "unit_id": "q06-ok",
+        "order_id": "q06-ok",
+        "source_seq": 1,
+        "customer_id": "C-0042",
+        "status": "paid",
+        "amount_vnd": 240000,
+        "amount_is_integer": true,
+        "currency": "VND",
+        "event_at": "2026-12-03T01:50:00Z",
+        "ingest_ts": "2026-12-03T01:51:00Z",
+        "cutoff_utc": "2026-12-03T02:00:00Z"
+      }
+    ]
+  },
+  "ledger": [
+    {
+      "order_id": "q01-ok",
+      "source_seq": 1,
+      "amount_vnd": 240000
+    }
+  ],
+  "snapshot": [
+    {
+      "order_id": "q02-ok",
+      "status": "paid",
+      "cutoff_utc": "2026-12-03T02:00:00Z"
+    }
+  ]
+}

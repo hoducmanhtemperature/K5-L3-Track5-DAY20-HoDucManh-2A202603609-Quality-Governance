@@ -1,0 +1,20 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: orders
+name: orders
+version: 1.5.0
+status: active
+servers:
+  - {server: lab, type: duckdb, database: ":memory:"}
+schema:
+  - name: orders
+    logicalType: object
+    properties:
+      - {name: order_id, logicalType: string, required: true, primaryKey: true, primaryKeyPosition: 1}
+      - {name: customer_id, logicalType: string, required: true}
+      - name: order_status
+        logicalType: string
+        required: true
+        enum: [{value: pending}, {value: paid}, {value: cancelled}, {value: refunded}]
+      - {name: amount_vnd, logicalType: integer, required: true}
+      - {name: currency, logicalType: string, required: true}

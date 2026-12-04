@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 20 · Công bố bảng orders có kiểm soát · Đồng hồ</title>
+<style>
+:root{--ink:#13233A;--paper:#F6F4EE;--card:#FDFCF9;--line:#DAD5C8;--teal:#0F7B76;--tealsoft:#E3EFEC;--orange:#E08A3C;--orangesoft:#F8E8D6;--rust:#A2541A;--rustsoft:#F6E1D3;--body:#46505E;--state:var(--teal);--statesoft:var(--tealsoft)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;display:flex;flex-direction:column}
+body.warn{--state:var(--orange);--statesoft:var(--orangesoft)}
+body.over{--state:var(--rust);--statesoft:var(--rustsoft)}
+h1,h2,h3,.disp{font-family:'Be Vietnam Pro','Inter',system-ui,'Segoe UI',Arial,sans-serif}
+code{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:.88em;background:#EFECE4;border-radius:4px;padding:1px 5px}
+button{font:600 16px 'Inter',system-ui,'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;cursor:pointer}
+button:hover{border-color:var(--teal)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,.seg:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button.primary{background:var(--teal);border-color:var(--teal);color:#FDFCF9;min-width:150px}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 32px 0}
+header .t{display:flex;flex-direction:column}
+header .eyebrow{font:700 14px 'Be Vietnam Pro',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+header h1{margin:0;font-size:28px;line-height:1.2}
+header .clock{text-align:right;color:var(--body);font-size:16px}
+header .clock b{display:block;font:700 30px 'Be Vietnam Pro',Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.timeline{display:flex;gap:8px;padding:16px 32px 0}
+.seg{flex-grow:var(--w);flex-basis:0;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;cursor:pointer;position:relative;overflow:hidden;text-align:left;min-width:0}
+.seg .fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--tealsoft);transition:width .4s linear}
+.seg.done .fill{width:100%}
+.seg.cur{border:2px solid var(--state)}
+.seg.cur .fill{background:var(--statesoft)}
+.seg span{position:relative;display:block;font-size:14px;color:var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg b{position:relative;display:block;font:700 16px 'Be Vietnam Pro',Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg.done b::after{content:" · xong";font-weight:600;color:var(--teal)}
+
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;padding:16px 32px;min-height:0}
+.left{display:flex;flex-direction:column;gap:16px;min-height:0;overflow:auto}
+.big{background:var(--card);border:2px solid var(--state);border-radius:24px;padding:22px 30px;display:flex;flex-direction:column;gap:4px}
+.big .label{font:700 18px 'Be Vietnam Pro',Arial,sans-serif;color:var(--state);text-transform:uppercase;letter-spacing:.06em}
+.big h2{margin:0;font-size:38px;line-height:1.15}
+.big .slot{color:var(--body);font-size:18px}
+.time{font:800 clamp(96px,14vw,220px)/1 'Be Vietnam Pro','Inter',system-ui,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--state);margin:10px 0 4px}
+.status{font-size:20px;color:var(--ink);min-height:30px}
+.status b{color:var(--state)}
+.bar{height:12px;background:#EAE6DC;border-radius:6px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:var(--state);transition:width .4s linear}
+.overall{display:flex;justify-content:space-between;gap:12px;color:var(--body);font-size:16px;margin-top:8px}
+.overall b{color:var(--ink);font-variant-numeric:tabular-nums}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 20px;font-size:16px;color:var(--body)}
+.note h3{margin:0 0 6px;font-size:16px;color:var(--teal);text-transform:uppercase;letter-spacing:.06em}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:3px 0}
+
+.right{display:flex;flex-direction:column;gap:16px;min-height:0;overflow:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 24px}
+.card h3{margin:0 0 8px;font-size:18px;color:var(--teal);text-transform:uppercase;letter-spacing:.06em}
+.card.check{border:2px solid var(--teal);background:var(--tealsoft)}
+.card ol,.card ul{margin:0;padding-left:24px}
+.card li{margin:6px 0;font-size:19px}
+.tasks{list-style:none;padding-left:0!important}
+.tasks li{display:flex;gap:12px;align-items:flex-start}
+.tasks input{width:22px;height:22px;margin-top:4px;flex:none;accent-color:var(--teal)}
+.tasks li.ok span{color:var(--body);text-decoration:line-through;text-decoration-color:var(--line)}
+.out{font-size:17px;color:var(--body);margin-top:8px}
+.next{font-size:17px;color:var(--body)}
+.next b{color:var(--ink)}
+
+.banner{display:none;margin:0 32px;padding:12px 20px;border-radius:14px;background:var(--rustsoft);border:2px solid var(--rust);font-size:20px}
+body.over .banner{display:block}
+
+.end{display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:32px}
+.end h2{font-size:56px;margin:0}
+.end p{font-size:24px;color:var(--body);margin:0;max-width:900px}
+body.finished main,body.finished .banner{display:none!important}
+body.finished .end{display:flex}
+
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 32px 18px;border-top:1px solid var(--line);background:var(--paper)}
+footer .sp{flex:1}
+footer .keys{font-size:14px;color:var(--body)}
+
+dialog{border:1px solid var(--line);border-radius:18px;padding:24px 28px;background:var(--card);color:var(--ink);max-width:560px;width:92vw}
+dialog::backdrop{background:rgba(19,35,58,.45)}
+dialog h3{margin:0 0 12px}
+dialog label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;font-size:17px}
+dialog input[type=number]{width:90px;font:600 17px 'Inter',Arial,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-height:900px){
+  body{font-size:16px}
+  header{padding-top:12px} header h1{font-size:22px} header .clock b{font-size:24px}
+  .timeline{padding-top:10px} .seg{padding:6px 10px} .seg b{font-size:15px}
+  main{padding:12px 32px;gap:18px}
+  .left,.right{gap:12px}
+  .big{padding:16px 24px} .big h2{font-size:30px} .big .label{font-size:16px}
+  .time{font-size:clamp(80px,10vw,150px);margin:6px 0 2px}
+  .status{font-size:18px}
+  .card{padding:14px 20px} .card li{font-size:16px;margin:4px 0} .card h3{font-size:16px}
+  .note{padding:10px 16px;font-size:15px}
+  footer{padding:8px 32px 10px} footer button{padding:8px 12px;font-size:15px} footer .keys{display:none}
+}
+@media (max-width:1000px){main{grid-template-columns:1fr}.timeline{flex-wrap:wrap}.seg{flex-basis:40%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="t">
+    <span class="eyebrow">AI20K · Track 2 · Ngày 20</span>
+    <h1>Lab 20 · Công bố bảng orders có kiểm soát</h1>
+  </div>
+  <div class="clock">Giờ hiện tại<b id="now">--:--</b></div>
+</header>
+
+<div class="timeline" id="timeline" role="tablist" aria-label="Các chặng của Lab 20"></div>
+
+<div class="banner" id="banner" role="alert"></div>
+
+<main>
+  <section class="left">
+    <div class="big">
+      <span class="label" id="label">Chặng 1 / 4</span>
+      <h2 id="title">…</h2>
+      <span class="slot" id="slot">…</span>
+      <div class="time" id="time" aria-live="off">25:00</div>
+      <div class="status" id="status">Bấm <b>Bắt đầu</b> (hoặc phím cách) khi cả lớp sẵn sàng.</div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="overall"><span>Cả lab còn <b id="left">120:00</b></span><span>Dự kiến hết lab lúc <b id="eta">--:--</b></span></div>
+    </div>
+    <div class="note">
+      <h3>Luật chung của Lab 20</h3>
+      <ul>
+        <li><b>Không chắc thì giữ.</b> Cổng lệch thì Gold giữ bản trước; <code>NO_DATA</code> không phải <code>PASS</code>.</li>
+        <li>Không sửa <code>tests/</code>, <code>lib/</code>, <code>data/</code> hay tệp nào trong <code>FROZEN.sha256</code>.</li>
+        <li>Mọi tệp trong <code>results/</code> do chương trình sinh; không sửa tay.</li>
+        <li>Commit theo mốc: <code>CP1: …</code>, <code>CP2: …</code>, <code>CP3: …</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="right">
+    <div class="card">
+      <h3>Bạn làm</h3>
+      <ol id="todo"></ol>
+      <p class="out" id="out"></p>
+    </div>
+    <div class="card check">
+      <h3>Điểm kiểm tra trước khi chuyển chặng</h3>
+      <ul class="tasks" id="checks"></ul>
+    </div>
+    <p class="next" id="next"></p>
+  </section>
+</main>
+
+<section class="end" id="end" aria-live="polite">
+  <p class="disp" style="color:var(--teal);font-weight:700;letter-spacing:.08em;text-transform:uppercase">Hết phần trên lớp</p>
+  <h2>Tiếp theo, sau lớp: CP4 · CP5 · CP6, khoảng 90 phút</h2>
+  <p>CP4 lineage cấp cột (30′), CP5 quyền đọc theo vùng (40′), CP6 chạy lại, viết báo cáo và tự kiểm (20′). Danh sách việc ở <a href="huong-dan-hoc-vien-ngay-20.html#sau">hướng dẫn học viên</a>.</p>
+  <p>Trước khi rời lớp: đã commit CP1–CP3, <code>git status</code> sạch, và ghi lại mốc nào còn kẹt để hỏi trên kênh lớp.</p>
+  <div style="display:flex;gap:10px;margin-top:10px"><button id="backFromEnd">Quay lại chặng 4</button><button id="resetFromEnd">Đặt lại từ đầu</button></div>
+</section>
+
+<footer>
+  <button id="prev" title="Chặng trước (phím ←)">← Chặng trước</button>
+  <button id="toggle" class="primary" title="Bắt đầu hoặc tạm dừng (phím cách)">Bắt đầu</button>
+  <button id="nextBtn" title="Chặng sau (phím →)">Chặng sau →</button>
+  <button id="minus" title="Bớt 1 phút (phím −)">−1 phút</button>
+  <button id="plus" title="Thêm 1 phút (phím +)">+1 phút</button>
+  <button id="reset" title="Đặt lại chặng này (phím R)">Đặt lại chặng</button>
+  <span class="sp"></span>
+  <button id="sound" title="Âm báo khi còn 2 phút và khi hết giờ (phím S)" aria-pressed="true">Âm báo: bật</button>
+  <button id="settings" title="Chỉnh số phút từng chặng">Cài đặt</button>
+  <button id="full" title="Toàn màn hình (phím F)">Toàn màn hình</button>
+  <span class="keys">Phím: cách · ← → · + − · R · S · F</span>
+</footer>
+
+<dialog id="dlg">
+  <h3>Số phút mỗi chặng</h3>
+  <div id="durs"></div>
+  <label><span>Tự sang chặng sau khi hết giờ</span><input type="checkbox" id="auto"></label>
+  <label><span>Giờ buổi học lúc bắt đầu lab</span><input type="text" id="base" value="0:00" style="width:90px;font:600 17px Inter,Arial,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:8px"></label>
+  <div class="row"><button id="dlgDefault">Mặc định 25 · 40 · 35 · 20</button><button id="dlgClose" class="primary">Xong</button></div>
+</dialog>
+
+<span class="sr" id="announce" aria-live="assertive"></span>
+
+<script>
+(function () {
+  var STAGES = [
+    { title: "CP1 · Sáu phép đo", min: 25,
+      todo: [
+        "Đọc <code>contracts/quality_rules.yaml</code>: grain, mẫu số và severity của Q01–Q06.",
+        "Thay truy vấn mẫu trong <code>starter/sql/quality.sql</code>, xóa marker <code>-- TODO CP1</code>.",
+        "Viết hai hàm trong <code>starter/quality.py</code>: không có hàng đủ điều kiện thì <code>NO_DATA</code>.",
+        "Chạy <code>python run.py check CP1</code>, đọc test lỗi rồi sửa."
+      ],
+      out: "Sản phẩm: <code>starter/sql/quality.sql</code>, <code>starter/quality.py</code>. Commit <code>CP1: đo chất lượng theo scope</code>.",
+      checks: [
+        "<code>python run.py check CP1</code> in <b>ĐẠT CP1</b>.",
+        "Ca sạch ra 6 PASS, ca chẩn đoán chỉ đúng ID hàng lỗi.",
+        "Giải thích được vì sao O-1042 làm baseline ra 480.000 VND."
+      ] },
+    { title: "CP2 · Ba cổng trước Gold", min: 40,
+      todo: [
+        "Cổng Bronze: kiểm envelope CDC, hàng hỏng vào cách ly theo <code>(rule_id, run_id)</code>.",
+        "Cổng Silver: replay cùng <code>source_seq</code> tính một lần, xung đột thì <code>source_seq</code> lớn nhất thắng.",
+        "Cổng Gold: đối soát với sổ thanh toán, lệch thì giữ con trỏ ở bản trước.",
+        "Chạy <code>python run.py check CP2</code> và ca hold."
+      ],
+      out: "Sản phẩm: <code>starter/gates.py</code>. Commit <code>CP2: kiểm ba cổng</code>.",
+      checks: [
+        "<code>python run.py check CP2</code> đạt.",
+        "<code>python run.py run --case hold --out .work/cp2-hold</code> trả 2.",
+        "JSON của ca hold giữ <code>gold-prev</code>."
+      ] },
+    { title: "CP3 · Hợp đồng và CI", min: 35,
+      todo: [
+        "Viết ba hàm trong <code>starter/contract_ci.py</code>: phân loại thay đổi ODCS, phê duyệt gắn tệp candidate, JUnit và mã thoát.",
+        "Hoàn thiện bước <code># TODO CP3</code> trong <code>.github/workflows/contracts.yml</code>, so với hợp đồng base từ registry.",
+        "Chạy <code>python run.py check CP3</code>.",
+        "Chạy <code>python run.py ci-matrix --out .work/ci</code>, đọc <code>results.xml</code>."
+      ],
+      out: "Sản phẩm: <code>starter/contract_ci.py</code>, workflow. Commit <code>CP3: chặn thay đổi không tương thích</code>.",
+      checks: [
+        "<code>python run.py check CP3</code> đạt.",
+        "<code>ci-matrix</code> trả 0, kết luận BLOCK, BLOCK, PASS.",
+        "Workflow không còn dòng <code>exit 1</code> giữ chỗ."
+      ] },
+    { title: "Hỗ trợ và chốt", min: 20,
+      todo: [
+        "Mốc nào đang kẹt: hỏi giảng viên, hoặc dùng fixture riêng để làm mốc sau.",
+        "Khi bị chậm, ưu tiên CP1 → CP2 → CP3.",
+        "Commit từng mốc đã đạt, kiểm <code>git status</code> không có <code>.env</code>, <code>.venv</code>, <code>.work/</code>.",
+        "Đọc trước CP4 và CP5 trong <code>CHECKPOINTS.md</code>."
+      ],
+      out: "Sản phẩm: commit CP1–CP3 trên repo private của bạn.",
+      checks: [
+        "Mỗi mốc đã đạt có một commit riêng.",
+        "<code>shasum -a 256 -c FROZEN.sha256</code> không báo lỗi.",
+        "Đã ghi lại mốc còn kẹt để hỏi sau lớp."
+      ] }
+  ];
+  var DEFAULT = [25, 40, 35, 20];
+  var KEY = "ai20k-t2-ngay20-timer-lab20";
+
+  var st = { i: 0, running: false, endAt: 0, remain: DEFAULT[0] * 60000, durs: DEFAULT.slice(), done: [false, false, false, false],
+             checks: {}, sound: true, auto: false, base: "0:00", warned: false, rang: false, finished: false };
+
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (s && s.durs && s.durs.length === 4) { st = Object.assign(st, s); }
+    } catch (e) {}
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+
+  var $ = function (id) { return document.getElementById(id); };
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function fmt(ms) {
+    var s = Math.ceil(Math.abs(ms) / 1000);
+    return pad(Math.floor(s / 60)) + ":" + pad(s % 60);
+  }
+  function remaining() { return st.running ? st.endAt - Date.now() : st.remain; }
+  function parseBase(t) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec((t || "").trim());
+    return m ? (+m[1]) * 60 + (+m[2]) : 0;
+  }
+  function slotLabel(i) {
+    var start = parseBase(st.base);
+    for (var k = 0; k < i; k++) start += st.durs[k];
+    var end = start + st.durs[i];
+    var f = function (m) { return Math.floor(m / 60) + ":" + pad(m % 60); };
+    return f(start) + "–" + f(end) + " giờ buổi học · " + st.durs[i] + " phút";
+  }
+
+  // Âm báo
+  var ac = null;
+  function beep(times) {
+    if (!st.sound) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      for (var k = 0; k < times; k++) {
+        var o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime + k * 0.45;
+        o.type = "sine"; o.frequency.value = 880;
+        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.3, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.35);
+        o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + 0.4);
+      }
+    } catch (e) {}
+  }
+  function say(t) { $("announce").textContent = t; }
+
+  function buildTimeline() {
+    var tl = $("timeline"); tl.innerHTML = "";
+    STAGES.forEach(function (s, i) {
+      var b = document.createElement("button");
+      b.className = "seg"; b.style.setProperty("--w", st.durs[i]);
+      b.setAttribute("role", "tab");
+      b.innerHTML = '<div class="fill"></div><span>Chặng ' + (i + 1) + " · " + st.durs[i] + " phút</span><b>" + s.title + "</b>";
+      b.addEventListener("click", function () { go(i); });
+      tl.appendChild(b);
+    });
+  }
+
+  function renderStage() {
+    var s = STAGES[st.i];
+    $("label").textContent = "Chặng " + (st.i + 1) + " / 4";
+    $("title").textContent = s.title;
+    $("slot").textContent = slotLabel(st.i);
+    $("todo").innerHTML = s.todo.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+    $("out").innerHTML = s.out;
+    $("checks").innerHTML = s.checks.map(function (t, k) {
+      var id = st.i + "-" + k, on = !!st.checks[id];
+      return '<li class="' + (on ? "ok" : "") + '"><input type="checkbox" data-id="' + id + '"' + (on ? " checked" : "") + ' aria-label="Đã kiểm"><span>' + t + "</span></li>";
+    }).join("");
+    [].forEach.call($("checks").querySelectorAll("input"), function (c) {
+      c.addEventListener("change", function () { st.checks[c.dataset.id] = c.checked; c.parentNode.classList.toggle("ok", c.checked); save(); c.blur(); });
+    });
+    $("next").innerHTML = st.i < 3 ? "Chặng sau: <b>" + (st.i + 2) + " · " + STAGES[st.i + 1].title + "</b> (" + st.durs[st.i + 1] + " phút)"
+                                   : "Sau chặng này: <b>CP4 · CP5 · CP6</b>, sau lớp, khoảng 90 phút.";
+    $("prev").disabled = st.i === 0;
+    [].forEach.call($("timeline").children, function (b, k) {
+      b.classList.toggle("cur", k === st.i && !st.finished);
+      b.classList.toggle("done", !!st.done[k]);
+      b.setAttribute("aria-selected", k === st.i ? "true" : "false");
+      var f = b.querySelector(".fill");
+      if (st.done[k]) f.style.width = "100%"; else if (k !== st.i) f.style.width = "0%";
+    });
+  }
+
+  function tick() {
+    var d = new Date();
+    $("now").textContent = pad(d.getHours()) + ":" + pad(d.getMinutes());
+    document.body.classList.toggle("finished", !!st.finished);
+    ["toggle", "minus", "plus", "reset", "nextBtn"].forEach(function (id) { $(id).disabled = !!st.finished; });
+    if (st.finished) { $("toggle").textContent = "Bắt đầu"; document.body.classList.remove("over", "warn"); return; }
+    var r = remaining(), total = st.durs[st.i] * 60000;
+    var over = r <= 0, warn = !over && r <= 120000;
+    document.body.classList.toggle("over", over);
+    document.body.classList.toggle("warn", warn);
+    $("time").textContent = (over ? "+" : "") + fmt(r);
+    $("bar").style.width = Math.min(100, Math.max(0, 100 * (1 - r / total))) + "%";
+    var cur = $("timeline").children[st.i];
+    if (cur) cur.querySelector(".fill").style.width = Math.min(100, Math.max(0, 100 * (1 - r / total))) + "%";
+
+    var later = 0;
+    for (var k = st.i + 1; k < 4; k++) later += st.durs[k] * 60000;
+    var lab = Math.max(0, r) + later;
+    $("left").textContent = fmt(lab);
+    var eta = new Date(Date.now() + lab);
+    $("eta").textContent = st.running || st.i > 0 || r < total ? pad(eta.getHours()) + ":" + pad(eta.getMinutes()) : "--:--";
+
+    if (over) {
+      $("status").innerHTML = "<b>Hết giờ chặng " + (st.i + 1) + ".</b> Kiểm tra các điểm bên phải rồi chuyển chặng.";
+      $("banner").innerHTML = "<b>Hết giờ “" + STAGES[st.i].title + "”</b> · đang quá " + fmt(r) +
+        ". Chưa đạt điểm kiểm tra: commit những gì đã có, rồi " + (st.i < 3 ? "sang chặng " + (st.i + 2) + "." : "ghi lại mốc còn kẹt cho phần sau lớp.");
+    } else if (warn) {
+      $("status").innerHTML = "<b>Còn dưới 2 phút.</b> Ghi kết quả vào file trước khi hết giờ.";
+    } else if (st.running) {
+      $("status").innerHTML = "Đang chạy. Phím cách để tạm dừng.";
+    } else if (r < total) {
+      $("status").innerHTML = "<b>Tạm dừng.</b> Phím cách để chạy tiếp.";
+    } else {
+      $("status").innerHTML = "Bấm <b>Bắt đầu</b> (hoặc phím cách) khi cả lớp sẵn sàng.";
+    }
+
+    if (st.running && warn && !st.warned) { st.warned = true; beep(1); say("Còn 2 phút"); save(); }
+    if (st.running && over && !st.rang) {
+      st.rang = true; beep(3); say("Hết giờ chặng " + (st.i + 1)); save();
+      if (st.auto) { setTimeout(function () { next(true); }, 1500); }
+    }
+    $("toggle").textContent = st.running ? "Tạm dừng" : (r < total ? "Chạy tiếp" : "Bắt đầu");
+  }
+
+  function start() { if (st.running || st.finished) return; st.running = true; st.endAt = Date.now() + st.remain; save(); tick(); }
+  function pause() { if (!st.running) return; st.remain = st.endAt - Date.now(); st.running = false; save(); tick(); }
+  function toggle() {
+    if (ac && ac.state === "suspended") { try { ac.resume(); } catch (e) {} }
+    st.running ? pause() : start();
+  }
+  function setStage(i, keepRunning) {
+    st.i = i; st.remain = st.durs[i] * 60000; st.warned = false; st.rang = false; st.finished = false;
+    if (keepRunning) { st.running = true; st.endAt = Date.now() + st.remain; } else { st.running = false; }
+    save(); renderStage(); tick();
+  }
+  function go(i) {
+    var wasRunning = st.running;
+    for (var k = 0; k < 4; k++) st.done[k] = k < i ? true : (k === i ? false : st.done[k] && k < i);
+    setStage(i, wasRunning);
+  }
+  function next(fromAuto) {
+    if (st.finished) return;
+    var wasRunning = st.running || !!fromAuto;
+    st.done[st.i] = true;
+    if (st.i === 3) { st.running = false; st.finished = true; save(); renderStage(); tick(); say("Hết phần trên lớp"); return; }
+    setStage(st.i + 1, wasRunning);
+    say("Chặng " + (st.i + 1) + ": " + STAGES[st.i].title);
+  }
+  function prev() {
+    if (st.finished) { st.finished = false; st.done[3] = false; setStage(3, false); return; }
+    if (st.i > 0) { st.done[st.i - 1] = false; setStage(st.i - 1, st.running); }
+  }
+  function adjust(min) {
+    if (st.finished) return;
+    var delta = min * 60000;
+    if (st.running) st.endAt += delta; else st.remain = Math.max(0, st.remain + delta);
+    if (remaining() > 120000) st.warned = false;
+    if (remaining() > 0) st.rang = false;
+    save(); tick();
+  }
+  function resetStage() { setStage(st.i, false); }
+  function fullscreen() {
+    try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {}
+  }
+  function setSound(on) {
+    st.sound = on; $("sound").textContent = "Âm báo: " + (on ? "bật" : "tắt"); $("sound").setAttribute("aria-pressed", on ? "true" : "false"); save();
+  }
+
+  // Cài đặt
+  function openSettings() {
+    var box = $("durs"); box.innerHTML = "";
+    STAGES.forEach(function (s, i) {
+      var l = document.createElement("label");
+      l.innerHTML = "<span>Chặng " + (i + 1) + " · " + s.title + "</span>";
+      var inp = document.createElement("input"); inp.type = "number"; inp.min = 1; inp.max = 60; inp.value = st.durs[i];
+      inp.addEventListener("change", function () {
+        var v = Math.max(1, Math.min(60, parseInt(inp.value, 10) || DEFAULT[i]));
+        inp.value = v;
+        var used = st.durs[i] * 60000 - remaining();
+        st.durs[i] = v;
+        if (i === st.i) { var r = v * 60000 - used; if (st.running) st.endAt = Date.now() + r; else st.remain = Math.max(0, r); st.warned = false; st.rang = false; }
+        save(); buildTimeline(); renderStage(); tick();
+      });
+      l.appendChild(inp); box.appendChild(l);
+    });
+    $("auto").checked = !!st.auto; $("base").value = st.base;
+    if ($("dlg").showModal) $("dlg").showModal();
+  }
+  $("auto").addEventListener("change", function () { st.auto = $("auto").checked; save(); });
+  $("base").addEventListener("change", function () { if (/^\d{1,2}:\d{2}$/.test($("base").value.trim())) { st.base = $("base").value.trim(); save(); renderStage(); } });
+  $("dlgClose").addEventListener("click", function () { $("dlg").close(); });
+  $("dlgDefault").addEventListener("click", function () {
+    st.durs = DEFAULT.slice(); st.auto = false; st.base = "0:00";
+    var wasRunning = st.running; setStage(st.i, false); if (wasRunning) start();
+    buildTimeline(); renderStage(); openSettings();
+  });
+
+  $("toggle").addEventListener("click", toggle);
+  $("nextBtn").addEventListener("click", function () { next(false); });
+  $("prev").addEventListener("click", prev);
+  $("plus").addEventListener("click", function () { adjust(1); });
+  $("minus").addEventListener("click", function () { adjust(-1); });
+  $("reset").addEventListener("click", resetStage);
+  $("sound").addEventListener("click", function () { setSound(!st.sound); });
+  $("settings").addEventListener("click", openSettings);
+  $("full").addEventListener("click", fullscreen);
+  $("backFromEnd").addEventListener("click", prev);
+  $("resetFromEnd").addEventListener("click", function () {
+    st.done = [false, false, false, false]; st.checks = {}; setStage(0, false); buildTimeline(); renderStage();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    var t = e.target;
+    if ($("dlg").open || (t.tagName === "INPUT" && t.type !== "checkbox") || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (t.tagName === "INPUT" && (e.key === " " || e.key === "Enter")) return;
+    var k = e.key;
+    if (k === " ") { e.preventDefault(); toggle(); }
+    else if (k === "ArrowRight" || k === "PageDown") { e.preventDefault(); next(false); }
+    else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); prev(); }
+    else if (k === "+" || k === "=") adjust(1);
+    else if (k === "-" || k === "_") adjust(-1);
+    else if (k === "r" || k === "R") resetStage();
+    else if (k === "s" || k === "S") setSound(!st.sound);
+    else if (k === "f" || k === "F") fullscreen();
+  });
+
+  // Sau khi bấm chuột, bỏ focus khỏi nút để phím cách không bấm lại nút đó
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("footer button, .seg, .end button");
+    if (b && e.detail > 0) b.blur();
+  });
+
+  load();
+  buildTimeline(); renderStage(); setSound(st.sound); tick();
+  setInterval(tick, 250);
+})();
+</script>
+</body>
+</html>

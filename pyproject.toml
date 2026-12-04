@@ -1,0 +1,37 @@
+[project]
+name = "vin-t2d20"
+version = "1.0.0"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "duckdb==2.0.1",
+    "PyYAML==6.0.3",
+    "jsonschema==4.26.0",
+]
+
+[project.optional-dependencies]
+gx = ["great_expectations==1.25.0"]
+obs = [
+    "prometheus-client==0.26.0",
+    "mlflow-skinny==3.18.0",
+    "sqlalchemy==2.1.9",
+    "alembic==1.20.1",
+]
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "pytest-timeout==2.4.0"]
+
+[tool.uv]
+required-version = "==0.13.10"
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+timeout = 60
+markers = [
+    "docker: Docker service",
+    "live: network service",
+    "gpu: GPU runtime",
+    "slow: scale benchmark",
+    "stretch: optional exercise",
+]

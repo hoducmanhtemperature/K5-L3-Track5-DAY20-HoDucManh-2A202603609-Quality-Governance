@@ -1,0 +1,32 @@
+[
+  {
+    "source": [
+      "source.orders",
+      "status"
+    ],
+    "target": [
+      "bronze.order_events",
+      "after.status"
+    ]
+  },
+  {
+    "source": [
+      "bronze.order_events",
+      "after.status"
+    ],
+    "target": [
+      "silver.orders",
+      "status"
+    ]
+  },
+  {
+    "source": [
+      "silver.orders",
+      "status"
+    ],
+    "target": [
+      "serving.orders_agent",
+      "order_status"
+    ]
+  }
+]

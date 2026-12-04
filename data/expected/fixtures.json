@@ -1,0 +1,14 @@
+{
+  "sequence_41_pending_vnd": 180000,
+  "sequence_42_silver_vnd": 240000,
+  "naive_order_vnd": 480000,
+  "gold_previous": {"rows": 1, "amount_vnd": 220000, "pointer": "gold-prev"},
+  "hold": {"rows": 3, "amount_vnd": 700000, "decision": "HOLD", "pointer": "gold-prev"},
+  "good": {"rows": 2, "amount_vnd": 460000, "decision": "PUBLISH", "pointer": "gold-c0200"},
+  "diagnostic": {
+    "Q01": [2, 3], "Q02": [2, 3], "Q03": [2, 3], "Q04": [3, 4], "Q05": [1, 2], "Q06": [1, 20]
+  },
+  "ci": ["BLOCK", "BLOCK", "PASS"],
+  "lineage": {"deck": {"events": 6, "coverage": "2/3"}, "full": {"events": 8, "coverage": "3/3"}},
+  "access": {"allow": 2, "deny": 6, "deny_sql": 0}
+}

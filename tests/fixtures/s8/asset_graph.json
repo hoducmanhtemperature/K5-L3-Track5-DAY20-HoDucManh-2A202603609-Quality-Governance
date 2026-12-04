@@ -1,0 +1,11 @@
+{
+  "source": "customers",
+  "effective_date": "2026-12-15T00:00:00Z",
+  "assets": [
+    {"id": "customers", "owner": "orders_owner"},
+    {"id": "daily_revenue", "parent_ids": ["customers"], "contains_customer_id": false},
+    {"id": "agent_cache", "owner": "orders_agent", "parent_ids": ["customers"]},
+    {"id": "legal_archive", "owner": "orders_steward", "parent_ids": ["customers"], "legal_hold": true},
+    {"id": "export_backup", "parent_ids": ["agent_cache"]}
+  ]
+}

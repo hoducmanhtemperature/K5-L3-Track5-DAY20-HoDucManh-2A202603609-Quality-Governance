@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ngày 20 · Hợp đồng, chất lượng, lineage và quản trị dữ liệu · Hướng dẫn cho học viên</title>
+<style>
+:root{--ink:#13233A;--paper:#F6F4EE;--card:#FDFCF9;--line:#DAD5C8;--teal:#0F7B76;--tealsoft:#E3EFEC;--orange:#E08A3C;--orangesoft:#F8E8D6;--rust:#A2541A;--body:#46505E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:32px 24px 80px}
+nav{position:sticky;top:24px;align-self:start;display:flex;flex-direction:column;gap:2px;font-size:14px}
+nav b{font:700 13px 'Be Vietnam Pro',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+nav a{color:var(--body);text-decoration:none;padding:6px 10px;border-radius:6px;line-height:1.35}
+nav a:hover{background:var(--card);color:var(--ink)}
+nav button{margin-top:10px;font:600 14px 'Inter',Arial,sans-serif;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--ink);text-align:left}
+.progress{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.progress .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+.progress .bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+main{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:40px 48px}
+h1,h2,h3{font-family:'Be Vietnam Pro',Arial,sans-serif;line-height:1.25}
+h1{font-size:34px;margin:0 0 6px}
+h1+p{color:var(--body);margin-top:0}
+h2{font-size:24px;margin:44px 0 12px;padding-top:20px;border-top:2px solid var(--line);scroll-margin-top:16px}
+h3{font-size:19px;margin:28px 0 8px;scroll-margin-top:16px}
+p{margin:10px 0}
+code,.mono{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:.92em;background:#EFECE4;border-radius:4px;padding:1px 5px}
+pre{background:var(--ink);color:#E3E9EE;border-radius:10px;padding:14px 18px;overflow-x:auto;font:14px/1.5 ui-monospace,'SFMono-Regular',Menlo,Consolas,'DejaVu Sans Mono',monospace}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;background:var(--tealsoft);font-weight:600}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td:empty{height:34px}
+tr.break td{background:#F1EEE6;color:var(--body)}
+.act{display:inline-block;background:var(--orangesoft);color:var(--rust);font-weight:600;border-radius:6px;padding:0 7px;font-size:.9em}
+ul.tasks{list-style:none;padding-left:4px}
+li.task{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+li.task input{margin-top:5px;accent-color:var(--teal);width:16px;height:16px;flex:none}
+li.task.done span{color:var(--body);text-decoration:line-through;text-decoration-color:var(--line)}
+.note{background:var(--tealsoft);border-radius:10px;padding:12px 16px;margin:14px 0}
+.warn{background:var(--orangesoft);border-radius:10px;padding:12px 16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.box h3{margin:0 0 6px;font-size:16px}
+.box p{margin:4px 0;font-size:14.5px;color:var(--body)}
+.box .n{font:800 13px 'Be Vietnam Pro',Arial,sans-serif;color:var(--teal);letter-spacing:.06em;text-transform:uppercase}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+details summary{cursor:pointer;font-weight:600}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}pre{white-space:pre-wrap}nav{position:static}main{padding:24px}.grid{grid-template-columns:1fr}}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .layout{display:block;padding:0}
+  nav{display:none}
+  main{border:0;padding:0}
+  h2{break-after:avoid}
+  table,tr,.box,details{break-inside:avoid}
+  details{border:0;padding:0} details>*{display:block}
+  pre{background:#f3f3f3;color:#000}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Mục lục">
+<b>Mục lục</b>
+<a href="#tong-quan">Hôm nay bạn làm gì</a><a href="#truoc">Trước buổi học</a><a href="#lich">Lịch buổi học</a><a href="#cp1">CP1 · Sáu phép đo</a><a href="#cp2">CP2 · Ba cổng</a><a href="#cp3">CP3 · Hợp đồng và CI</a><a href="#sau">Sau lớp · CP4–CP6</a><a href="#stretch">Mở rộng S1–S14</a><a href="#nop">Nộp bài và chấm điểm</a><a href="#ai">Dùng trợ lý AI thế nào</a><a href="#go-roi">Gỡ rối</a>
+<div class="progress"><span id="prog-text">Đã xong 0 việc</span><div class="bar"><i id="prog-bar"></i></div></div>
+<button type="button" id="reset">Bỏ đánh dấu tất cả</button>
+<button type="button" onclick="window.print()">In hoặc lưu PDF</button>
+</nav>
+<main>
+<h1>Ngày 20 · Hợp đồng, chất lượng, lineage và quản trị dữ liệu</h1>
+<p>AI20K · Track 2 · Hướng dẫn cho học viên. Bài cá nhân. Đánh dấu từng việc khi xong; trình duyệt nhớ tiến độ trên máy này.</p>
+
+<h2 id="tong-quan">Hôm nay bạn làm gì</h2>
+<p>Bảng <code>orders</code> sắp được công bố cho dashboard doanh thu và một agent hỗ trợ khách hàng. Câu hỏi của ngày: bảng này đủ tin để công bố chưa, nếu chưa thì ai biết, ai bị ảnh hưởng, và ai được đọc?</p>
+<div class="grid">
+<div class="box"><span class="n">1 · Đủ tin chưa?</span><h3>Luật, cổng, CI</h3><p>Sáu phép đo trên scope, ba cổng trước Gold, CI chặn thay đổi hợp đồng không tương thích.</p></div>
+<div class="box"><span class="n">2 · Ai bị ảnh hưởng?</span><h3>Lineage cấp cột</h3><p>RunEvent OpenLineage 2-0-2, column lineage 1-2-0, độ phủ và hai mức tác động.</p></div>
+<div class="box"><span class="n">3 · Ai được đọc?</span><h3>PII, PDP, audit</h3><p>Nhãn phân loại, view che theo vùng, từ chối mặc định và nhật ký quyết định theo Nghị định 356/2025/NĐ-CP.</p></div>
+</div>
+<div class="note">Ca chạy xuyên suốt: đơn <code>O-1042</code> bị replay từ Kafka nên baseline cộng doanh thu hai lần. Mọi mốc đều quay lại câu hỏi "lỗi này có lọt lên Gold không".</div>
+
+<h2 id="truoc">Trước buổi học (CP0, khoảng 30 phút)</h2>
+<ul class="tasks">
+<li class="task"><input type="checkbox" data-k="t1"><span>Cài Python 3.12 và uv 0.13.10 theo <a href="../SETUP.md">SETUP</a>. Trong thư mục repo chạy <code>uv sync --locked</code>.</span></li>
+<li class="task"><input type="checkbox" data-k="t2"><span><code>python3 check_setup.py</code> in <b>Sẵn sàng</b> (Windows: <code>py check_setup.py</code>).</span></li>
+<li class="task"><input type="checkbox" data-k="t3"><span><code>python run.py preflight</code> và <code>python run.py baseline</code> trả 0. Baseline ghi 480.000 VND: tìm trong <code>results/baseline.json</code> dòng nào bị cộng lặp.</span></li>
+<li class="task"><input type="checkbox" data-k="t4"><span>Đọc lướt <a href="../../CHECKPOINTS.md">CHECKPOINTS</a> và <a href="../../RULES.md">RULES</a>. Commit <code>CP0: ghi baseline</code>.</span></li>
+</ul>
+
+<h2 id="lich">Lịch buổi học (120 phút trên lớp, 90 phút sau lớp)</h2>
+<p>Mở <a href="timer-lab-20.html">đồng hồ lab</a> trên một tab riêng để theo dõi thời gian từng mốc.</p>
+<div class="tw"><table><tr><th>Giờ</th><th>Phần</th><th>Bạn làm ra</th></tr>
+<tr><td>0:00–0:25</td><td><b>CP1</b> · Sáu phép đo trên scope và action của lô</td><td><code>starter/sql/quality.sql</code>, <code>starter/quality.py</code></td></tr>
+<tr><td>0:25–1:05</td><td><b>CP2</b> · Bronze, Silver replay và xung đột, đối soát Gold, giữ con trỏ</td><td><code>starter/gates.py</code></td></tr>
+<tr><td>1:05–1:40</td><td><b>CP3</b> · Ba ca tương thích hợp đồng, JUnit và workflow CI</td><td><code>starter/contract_ci.py</code>, <code>.github/workflows/contracts.yml</code></td></tr>
+<tr><td>1:40–2:00</td><td>Hỗ trợ và chốt: gỡ mốc đang kẹt, commit theo mốc</td><td>Commit CP1–CP3</td></tr>
+<tr class="break"><td>Sau lớp, 30′</td><td><b>CP4</b> · Lineage cấp cột, độ phủ, hai mức tác động</td><td><code>starter/lineage.py</code></td></tr>
+<tr class="break"><td>Sau lớp, 40′</td><td><b>CP5</b> · Nhãn PII, view theo vùng, PDP, audit</td><td><code>starter/governance.py</code>, <code>starter/sql/orders_agent.sql</code>, <code>contracts/customers.odcs.yaml</code></td></tr>
+<tr class="break"><td>Sau lớp, 20′</td><td><b>CP6</b> · Chạy lại toàn bộ, viết báo cáo, tự kiểm</td><td><code>results/</code>, <code>submission/</code></td></tr>
+</table></div>
+<div class="warn">Khi bị chậm, ưu tiên CP1 → CP2 → CP3 → CP5 → CP4. Mỗi mốc có fixture riêng nên dừng một mốc vẫn làm được mốc sau.</div>
+
+<h2 id="cp1">CP1 · Sáu phép đo trên scope (25 phút)</h2>
+<ul class="tasks">
+<li class="task"><input type="checkbox" data-k="t5"><span>Đọc <code>contracts/quality_rules.yaml</code>: mỗi luật Q01–Q06 đo trên grain nào, mẫu số là gì, severity ra sao.</span></li>
+<li class="task"><input type="checkbox" data-k="t6"><span>Thay truy vấn mẫu trong <code>starter/sql/quality.sql</code>, xóa marker <code>-- TODO CP1</code> sau khi thay.</span></li>
+<li class="task"><input type="checkbox" data-k="t7"><span>Viết hai hàm trong <code>starter/quality.py</code>: không có hàng đủ điều kiện thì <code>NO_DATA</code>, không phải <code>PASS</code>.</span></li>
+<li class="task"><input type="checkbox" data-k="t8"><span><code>python run.py check CP1</code> in <b>ĐẠT CP1</b>. Commit <code>CP1: đo chất lượng theo scope</code>.</span></li>
+</ul>
+
+<h2 id="cp2">CP2 · Ba cổng trước Gold (40 phút)</h2>
+<ul class="tasks">
+<li class="task"><input type="checkbox" data-k="t9"><span>Cổng Bronze: kiểm envelope CDC; hàng hỏng vào cách ly theo <code>(rule_id, run_id)</code>.</span></li>
+<li class="task"><input type="checkbox" data-k="t10"><span>Cổng Silver: replay cùng <code>source_seq</code> chỉ tính một lần, xung đột thì <code>source_seq</code> lớn nhất thắng.</span></li>
+<li class="task"><input type="checkbox" data-k="t11"><span>Cổng Gold: đối soát với sổ thanh toán; lệch thì giữ con trỏ ở bản trước.</span></li>
+<li class="task"><input type="checkbox" data-k="t12"><span><code>python run.py check CP2</code> đạt. <code>python run.py run --case hold --out .work/cp2-hold</code> trả 2 và JSON giữ <code>gold-prev</code>. Commit <code>CP2: kiểm ba cổng</code>.</span></li>
+</ul>
+
+<h2 id="cp3">CP3 · Hợp đồng ODCS và CI (35 phút)</h2>
+<ul class="tasks">
+<li class="task"><input type="checkbox" data-k="t13"><span>Viết ba hàm trong <code>starter/contract_ci.py</code>: phân loại thay đổi (major, minor, patch), phê duyệt gắn với đúng tệp candidate, JUnit và mã thoát.</span></li>
+<li class="task"><input type="checkbox" data-k="t14"><span>Hoàn thiện bước <code># TODO CP3</code> trong <code>.github/workflows/contracts.yml</code>: so với hợp đồng base lấy từ registry, bỏ dòng <code>exit 1</code>.</span></li>
+<li class="task"><input type="checkbox" data-k="t15"><span><code>python run.py check CP3</code> đạt. <code>python run.py ci-matrix --out .work/ci</code> trả 0, kết luận BLOCK, BLOCK, PASS. Commit <code>CP3: chặn thay đổi không tương thích</code>.</span></li>
+</ul>
+
+<h2 id="sau">Sau lớp · CP4, CP5, CP6 (90 phút)</h2>
+<h3>CP4 · Lineage cấp cột (30 phút)</h3>
+<ul class="tasks">
+<li class="task"><input type="checkbox" data-k="t16"><span>Lắp RunEvent START/COMPLETE (và FAIL khi hold) với facet <code>version</code> lấy từ manifest và <code>_ol_run_id</code>.</span></li>
+<li class="task"><input type="checkbox" data-k="t17"><span>Truy đường cột, tính độ phủ: deck 2/3, full 3/3. Cạnh thiếu dẫn đến tác động bất định, run lỗi không tạo cạnh.</span></li>
+<li class="task"><input type="checkbox" data-k="t18"><span><code>python run.py check CP4</code> đạt. Commit <code>CP4: ghi và truy lineage</code>.</span></li>
+</ul>
+<h3>CP5 · Quyền đọc theo vùng (40 phút)</h3>
+<ul class="tasks">
+<li class="task"><input type="checkbox" data-k="t19"><span>Thay 7 dòng <code># TODO CP5</code> trong <code>contracts/customers.odcs.yaml</code> bằng nhãn phân loại; tự lập luận từng cột thuộc mức nào.</span></li>
+<li class="task"><input type="checkbox" data-k="t20"><span>Viết năm hàm trong <code>starter/governance.py</code> và view <code>starter/sql/orders_agent.sql</code>: phát hiện PII, che, lọc vùng, PDP từ chối mặc định, audit.</span></li>
+<li class="task"><input type="checkbox" data-k="t21"><span><code>python run.py check CP5</code> đạt: 2 allow, 6 deny và 0 SQL khi deny. Không để PII thô lọt vào phản hồi agent, RunEvent hay audit. Commit <code>CP5: thực thi quyền đọc theo vùng</code>.</span></li>
+</ul>
+<h3>CP6 · Hoàn tất bằng chứng (20 phút)</h3>
+<ul class="tasks">
+<li class="task"><input type="checkbox" data-k="t22"><span><code>python run.py all</code> rồi <code>python evaluate.py</code>: đọc <code>results/score_public.json</code>.</span></li>
+<li class="task"><input type="checkbox" data-k="t23"><span><code>python run.py init-report</code>, điền <code>submission/REPORT.md</code> (5 câu) và <code>submission/REFLECTION.md</code>, dẫn bằng chứng từ <code>results/</code>.</span></li>
+<li class="task"><input type="checkbox" data-k="t24"><span><code>python run.py submit-check</code> in <b>SẴN SÀNG NỘP</b> và <code>python3 -m labkit</code> in <b>Sẵn sàng nộp</b>. Commit <code>CP6: hoàn tất bằng chứng</code>.</span></li>
+</ul>
+
+<h2 id="stretch">Mở rộng S1–S14 (cộng tối đa 10)</h2>
+<p>Không bắt buộc. Chọn sau khi core đã đạt. Cách chạy và bằng chứng ở <a href="../STRETCH.md">STRETCH</a>, phiên bản công cụ đã kiểm ở <a href="../ECOSYSTEM.md">ECOSYSTEM</a>.</p>
+<div class="tw"><table><tr><th>Nhóm</th><th>Bài</th><th>Công cụ</th></tr>
+<tr><td>Chất lượng và hợp đồng</td><td>S1, S2, S5, S6, S9</td><td>Great Expectations 1.25, <code>datacontract-cli</code> 1.2.12, nháp ODCS, volume, đổi đơn vị giữ kiểu</td></tr>
+<tr><td>Quyền đọc và xóa</td><td>S3, S8</td><td>OPA 1.23.0 với <code>policy/orders_authz.rego</code>, kế hoạch xóa theo lineage</td></tr>
+<tr><td>Lineage và vận hành</td><td>S4, S7, S11, S12, S13</td><td>Marquez, cổng dữ liệu huấn luyện, Airflow 3 với provider OpenLineage, MLflow 3, Prometheus</td></tr>
+<tr><td>Quản trị</td><td>S10, S14</td><td>RACI và leo thang sự cố, retention và hạn DSAR theo Nghị định 356/2025/NĐ-CP</td></tr>
+</table></div>
+
+<h2 id="nop">Nộp bài và chấm điểm</h2>
+<ul class="tasks">
+<li class="task"><input type="checkbox" data-k="t25"><span>Tạo repo <b>private</b> <code>K5-L3L4-Track2-DAY20-HoVaTen-MSSV-Quality-Governance</code>, đẩy lên nhánh <code>main</code>, mời giảng viên.</span></li>
+<li class="task"><input type="checkbox" data-k="t26"><span>Không commit <code>.env</code>, <code>.venv</code>, <code>.work/</code> hay tệp DuckDB. <code>git status</code> sạch trước khi đẩy.</span></li>
+<li class="task"><input type="checkbox" data-k="t27"><span>Nộp link repo và SHA 40 ký tự (<code>git rev-parse HEAD</code>) trên LMS trong vòng 48 giờ sau buổi học.</span></li>
+</ul>
+<div class="tw"><table><tr><th>Phần</th><th>Điểm</th><th>Cách chấm</th></tr>
+<tr><td>R1–R6 · CP1–CP5 và tái tạo</td><td>85</td><td>D: chạy lại phép kiểm trên commit nộp</td></tr>
+<tr><td>R7 · Báo cáo</td><td>15</td><td>J: 5 câu × 3 điểm</td></tr>
+<tr><td>S1–S14</td><td>+10 tối đa</td><td>D: bằng chứng theo STRETCH</td></tr>
+</table></div>
+<p><code>final = min(100, core + bonus)</code>. Vi phạm điều kiện áp trần trong <a href="../../RULES.md">RULES</a> làm tổng tối đa 40. Chi tiết ở <a href="../../RUBRIC.md">RUBRIC</a> và <a href="../../SUBMISSION.md">SUBMISSION</a>.</p>
+
+<h2 id="ai">Dùng trợ lý AI thế nào</h2>
+<ul>
+<li>Được: nhờ giải thích khái niệm (grain, semver hợp đồng, column lineage, PDP), giải thích vì sao một truy vấn cho kết quả lạ trên một hàng fixture, gợi ý cách gỡ lỗi.</li>
+<li>Không: sửa tệp frozen hay test, để AI chọn mức phân loại, thời hạn lưu giữ hay căn cứ pháp lý thay bạn, dán key hay dữ liệu cá nhân thật vào công cụ AI.</li>
+<li>Ghi rõ trong <code>submission/REFLECTION.md</code> đã dùng AI vào việc gì và kiểm lại thế nào. Repo có <code>AGENTS.md</code> để agent biết giới hạn khi giúp bạn.</li>
+</ul>
+
+<h2 id="go-roi">Gỡ rối</h2>
+<div class="tw"><table><tr><th>Triệu chứng</th><th>Cách gỡ</th></tr>
+<tr><td><code>NotImplementedError: TODO CPn</code></td><td>Hàm chưa viết: mở hàm được nêu, đọc <a href="../PSEUDOCODE.md">PSEUDOCODE</a></td></tr>
+<tr><td><code>run --case hold</code> trả 2</td><td>Đúng thiết kế: mã 2 là <code>HOLD</code>; mở <code>gate.json</code>, xác nhận giữ <code>gold-prev</code></td></tr>
+<tr><td>JUnit có hai failure</td><td>Hai ca BLOCK có chủ đích; <code>ci-matrix</code> vẫn phải trả 0</td></tr>
+<tr><td><code>Sai SHA-256 hoặc thiếu tệp …</code></td><td>Đã sửa tệp frozen: <code>git checkout -- &lt;tệp&gt;</code></td></tr>
+<tr><td><code>Required uv version</code> không khớp</td><td>Cài uv 0.13.10, hoặc chạy thẳng <code>.venv/bin/python run.py …</code></td></tr>
+<tr><td>Cổng 29201–29203 bận</td><td><code>python run.py down</code>, hoặc đặt <code>LAB_PORT_BASE</code> khác</td></tr>
+<tr><td>S1 hoặc S3 bị skip</td><td>Thiếu extra GX hoặc binary OPA: xem <a href="../STRETCH.md">STRETCH</a></td></tr>
+<tr><td>Chữ Việt lỗi trên Windows</td><td><code>$env:PYTHONUTF8 = "1"</code></td></tr>
+</table></div>
+<p>Bảng đầy đủ: <a href="../TROUBLESHOOTING.md">TROUBLESHOOTING</a>.</p>
+</main>
+</div>
+<script>
+(function(){
+  var KEY='ai20k-t2-ngay20-huong-dan';
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
+  var boxes=[].slice.call(document.querySelectorAll('li.task input[type=checkbox]'));
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function render(){
+    var n=0;
+    boxes.forEach(function(b){var on=!!state[b.dataset.k];b.checked=on;b.closest('li').classList.toggle('done',on);if(on)n++;});
+    document.getElementById('prog-text').textContent='Đã xong '+n+' / '+boxes.length+' việc';
+    document.getElementById('prog-bar').style.width=(boxes.length?100*n/boxes.length:0)+'%';
+  }
+  boxes.forEach(function(b){b.setAttribute('aria-label','Đã xong');b.addEventListener('change',function(){state[b.dataset.k]=b.checked;save();render();});});
+  document.getElementById('reset').addEventListener('click',function(){state={};save();render();});
+  render();
+})();
+</script>
+</body>
+</html>

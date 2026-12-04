@@ -1,0 +1,120 @@
+{"id":"vi-001","text":"Phiếu giao 5300: cung cấp CCCD 031000000000.","spans":[{"start":31,"end":43,"type":"NATIONAL_ID"}]}
+{"id":"vi-002","text":"Phiếu giao 5301: đối chiếu mã chứng từ REF-800010.","spans":[]}
+{"id":"vi-003","text":"Phiếu giao 5302: đối chiếu mã chứng từ REF-800020.","spans":[]}
+{"id":"vi-004","text":"Phiếu giao 5303: cung cấp CCCD 031000003000, để lại SĐT 0722-123-456.","spans":[{"start":31,"end":43,"type":"NATIONAL_ID"},{"start":56,"end":68,"type":"PHONE"}]}
+{"id":"vi-005","text":"Phiếu giao 5304: gửi bản sao tới task.4.0@dispatch.invalid.","spans":[{"start":33,"end":58,"type":"EMAIL"}]}
+{"id":"vi-006","text":"Phiếu giao 5305: ghi nhận mã định danh 031000005000, liên hệ qua điện thoại 0736-123-456.","spans":[{"start":39,"end":51,"type":"NATIONAL_ID"},{"start":76,"end":88,"type":"PHONE"}]}
+{"id":"vi-007","text":"Phiếu giao 5306: cung cấp CCCD 031000006000, để lại SĐT 0743-123-456.","spans":[{"start":31,"end":43,"type":"NATIONAL_ID"},{"start":56,"end":68,"type":"PHONE"}]}
+{"id":"vi-008","text":"Phiếu giao 5307: đối chiếu số căn cước 031000007000, nhận cuộc gọi theo số 0750-123-456.","spans":[{"start":39,"end":51,"type":"NATIONAL_ID"},{"start":75,"end":87,"type":"PHONE"}]}
+{"id":"vi-009","text":"Phiếu giao 5308: đối chiếu mã chứng từ REF-800080.","spans":[]}
+{"id":"vi-010","text":"Phiếu giao 5309: để lại SĐT +84 863.456.789.","spans":[{"start":28,"end":43,"type":"PHONE"}]}
+{"id":"vi-011","text":"Phiếu giao 5310: đã chốt lịch giao sau 17 giờ.","spans":[]}
+{"id":"vi-012","text":"Phiếu giao 5311: ghi nhận mã định danh 031000011000.","spans":[{"start":39,"end":51,"type":"NATIONAL_ID"}]}
+{"id":"vi-013","text":"Phiếu giao 5312: đã chốt lịch giao sau 17 giờ.","spans":[]}
+{"id":"vi-014","text":"Phiếu giao 5313: đối chiếu mã chứng từ REF-800130.","spans":[]}
+{"id":"vi-015","text":"Phiếu giao 5314: đăng ký địa chỉ task.14.0@dispatch.invalid.","spans":[{"start":33,"end":59,"type":"EMAIL"}]}
+{"id":"vi-016","text":"Phiếu giao 5315: cung cấp CCCD 031000015000, để lại SĐT 0706-123-456.","spans":[{"start":31,"end":43,"type":"NATIONAL_ID"},{"start":56,"end":68,"type":"PHONE"}]}
+{"id":"vi-017","text":"Phiếu giao 5316: nhận cuộc gọi theo số +84 812.456.789.","spans":[{"start":39,"end":54,"type":"PHONE"}]}
+{"id":"vi-018","text":"Phiếu giao 5317: liên hệ qua điện thoại +84 819.456.789.","spans":[{"start":40,"end":55,"type":"PHONE"}]}
+{"id":"vi-019","text":"Phiếu giao 5318: đối chiếu mã chứng từ REF-800180.","spans":[]}
+{"id":"vi-020","text":"Phiếu giao 5319: đối chiếu số căn cước 031000019000, nhận cuộc gọi theo số 0734-123-456.","spans":[{"start":39,"end":51,"type":"NATIONAL_ID"},{"start":75,"end":87,"type":"PHONE"}]}
+{"id":"vi-021","text":"Phiếu giao 5320: đã chốt lịch giao sau 17 giờ.","spans":[]}
+{"id":"vi-022","text":"Phiếu giao 5321: cung cấp CCCD 031000021000.","spans":[{"start":31,"end":43,"type":"NATIONAL_ID"}]}
+{"id":"vi-023","text":"Phiếu giao 5322: đối chiếu mã chứng từ REF-800220.","spans":[]}
+{"id":"vi-024","text":"Phiếu giao 5323: liên hệ qua điện thoại +84 861.456.789.","spans":[{"start":40,"end":55,"type":"PHONE"}]}
+{"id":"vi-025","text":"Phiếu giao 5324: đã chốt lịch giao sau 17 giờ.","spans":[]}
+{"id":"vi-026","text":"Phiếu giao 5325: nhận cuộc gọi theo số +84 875.456.789.","spans":[{"start":39,"end":54,"type":"PHONE"}]}
+{"id":"vi-027","text":"Phiếu giao 5326: ghi nhận mã định danh 031000026000.","spans":[{"start":39,"end":51,"type":"NATIONAL_ID"}]}
+{"id":"vi-028","text":"Phiếu giao 5327: xác nhận qua email task.27.0@dispatch.invalid.","spans":[{"start":36,"end":62,"type":"EMAIL"}]}
+{"id":"vi-029","text":"Phiếu giao 5328: đã chốt lịch giao sau 17 giờ.","spans":[]}
+{"id":"vi-030","text":"Phiếu giao 5329: đăng ký địa chỉ task.29.0@dispatch.invalid.","spans":[{"start":33,"end":59,"type":"EMAIL"}]}
+{"id":"vi-031","text":"Phiếu giao 5330: đã chốt lịch giao sau 17 giờ.","spans":[]}
+{"id":"vi-032","text":"Phiếu giao 5331: đối chiếu mã chứng từ REF-800310.","spans":[]}
+{"id":"vi-033","text":"Phiếu giao 5332: liên hệ qua điện thoại +84 824.456.789.","spans":[{"start":40,"end":55,"type":"PHONE"}]}
+{"id":"vi-034","text":"Phiếu giao 5333: để lại SĐT +84 831.456.789.","spans":[{"start":28,"end":43,"type":"PHONE"}]}
+{"id":"vi-035","text":"Phiếu giao 5334: đã chốt lịch giao sau 17 giờ.","spans":[]}
+{"id":"vi-036","text":"Phiếu giao 5335: ghi nhận mã định danh 031000035000, liên hệ qua điện thoại 0746-123-456.","spans":[{"start":39,"end":51,"type":"NATIONAL_ID"},{"start":76,"end":88,"type":"PHONE"}]}
+{"id":"vi-037","text":"Phiếu giao 5336: đã chốt lịch giao sau 17 giờ.","spans":[]}
+{"id":"vi-038","text":"Phiếu giao 5337: gửi bản sao tới task.37.0@dispatch.invalid.","spans":[{"start":33,"end":59,"type":"EMAIL"}]}
+{"id":"vi-039","text":"Phiếu giao 5338: đăng ký địa chỉ task.38.0@dispatch.invalid.","spans":[{"start":33,"end":59,"type":"EMAIL"}]}
+{"id":"vi-040","text":"Phiếu giao 5339: đối chiếu mã chứng từ REF-800390.","spans":[]}
+{"id":"vi-041","text":"Phiếu giao 5340: đối chiếu mã chứng từ REF-800400.","spans":[]}
+{"id":"vi-042","text":"Phiếu giao 5341: đã chốt lịch giao sau 17 giờ.","spans":[]}
+{"id":"vi-043","text":"Phiếu giao 5342: cung cấp CCCD 031000042000, để lại SĐT 0795-123-456.","spans":[{"start":31,"end":43,"type":"NATIONAL_ID"},{"start":56,"end":68,"type":"PHONE"}]}
+{"id":"vi-044","text":"Phiếu giao 5343: đối chiếu mã chứng từ REF-800430.","spans":[]}
+{"id":"vi-045","text":"Phiếu giao 5344: đăng ký địa chỉ task.44.0@dispatch.invalid.","spans":[{"start":33,"end":59,"type":"EMAIL"}]}
+{"id":"vi-046","text":"Phiếu giao 5345: để lại SĐT +84 815.456.789.","spans":[{"start":28,"end":43,"type":"PHONE"}]}
+{"id":"vi-047","text":"Phiếu giao 5346: đã chốt lịch giao sau 17 giờ.","spans":[]}
+{"id":"vi-048","text":"Phiếu giao 5347: đối chiếu mã chứng từ REF-800470.","spans":[]}
+{"id":"vi-049","text":"Phiếu giao 5348: cung cấp CCCD 031000048000.","spans":[{"start":31,"end":43,"type":"NATIONAL_ID"}]}
+{"id":"vi-050","text":"Phiếu giao 5349: đối chiếu số căn cước 031000049000.","spans":[{"start":39,"end":51,"type":"NATIONAL_ID"}]}
+{"id":"vi-051","text":"Phiếu giao 5350: ghi nhận mã định danh 031000050000.","spans":[{"start":39,"end":51,"type":"NATIONAL_ID"}]}
+{"id":"vi-052","text":"Phiếu giao 5351: cung cấp CCCD 031000051000, để lại SĐT 0758-123-456.","spans":[{"start":31,"end":43,"type":"NATIONAL_ID"},{"start":56,"end":68,"type":"PHONE"}]}
+{"id":"vi-053","text":"Phiếu giao 5352: gửi bản sao tới task.52.0@dispatch.invalid.","spans":[{"start":33,"end":59,"type":"EMAIL"}]}
+{"id":"vi-054","text":"Phiếu giao 5353: ghi nhận mã định danh 031000053000, liên hệ qua điện thoại 0772-123-456.","spans":[{"start":39,"end":51,"type":"NATIONAL_ID"},{"start":76,"end":88,"type":"PHONE"}]}
+{"id":"vi-055","text":"Phiếu giao 5354: cung cấp CCCD 031000054000.","spans":[{"start":31,"end":43,"type":"NATIONAL_ID"}]}
+{"id":"vi-056","text":"Phiếu giao 5355: nhận cuộc gọi theo số +84 885.456.789.","spans":[{"start":39,"end":54,"type":"PHONE"}]}
+{"id":"vi-057","text":"Phiếu giao 5356: đã chốt lịch giao sau 17 giờ.","spans":[]}
+{"id":"vi-058","text":"Phiếu giao 5357: để lại SĐT +84 899.456.789.","spans":[{"start":28,"end":43,"type":"PHONE"}]}
+{"id":"vi-059","text":"Phiếu giao 5358: nhận cuộc gọi theo số +84 806.456.789.","spans":[{"start":39,"end":54,"type":"PHONE"}]}
+{"id":"vi-060","text":"Phiếu giao 5359: liên hệ qua điện thoại +84 813.456.789.","spans":[{"start":40,"end":55,"type":"PHONE"}]}
+{"id":"vi-061","text":"Hồ sơ 9060 ghi dữ liệu «delivery.60+note@desk.invalid».","spans":[{"start":24,"end":53,"type":"EMAIL"}]}
+{"id":"vi-062","text":"Hồ sơ 9061 ghi dữ liệu «+84 961.345.678».","spans":[{"start":24,"end":39,"type":"PHONE"}]}
+{"id":"vi-063","text":"Hồ sơ 9062 ghi dữ liệu «079000000062».","spans":[{"start":24,"end":36,"type":"NATIONAL_ID"}]}
+{"id":"vi-064","text":"Hồ sơ 9063 ghi dữ liệu «ORD-0900000063».","spans":[]}
+{"id":"vi-065","text":"Hồ sơ 9064 ghi dữ liệu «1900 6868».","spans":[]}
+{"id":"vi-066","text":"Hồ sơ 9065 ghi dữ liệu «999000000065».","spans":[]}
+{"id":"vi-067","text":"Trong ghi chú bàn giao 9066: delivery.66+note@desk.invalid.","spans":[{"start":29,"end":58,"type":"EMAIL"}]}
+{"id":"vi-068","text":"Trong ghi chú bàn giao 9067: +84 967.345.678.","spans":[{"start":29,"end":44,"type":"PHONE"}]}
+{"id":"vi-069","text":"Trong ghi chú bàn giao 9068: 079000000068.","spans":[{"start":29,"end":41,"type":"NATIONAL_ID"}]}
+{"id":"vi-070","text":"Trong ghi chú bàn giao 9069: ORD-0900000069.","spans":[]}
+{"id":"vi-071","text":"Trong ghi chú bàn giao 9070: 1900 6868.","spans":[]}
+{"id":"vi-072","text":"Trong ghi chú bàn giao 9071: 999000000071.","spans":[]}
+{"id":"vi-073","text":"Ghi nhận hồ sơ số 9072. delivery.72+note@desk.invalid dùng để xác nhận.","spans":[{"start":24,"end":53,"type":"EMAIL"}]}
+{"id":"vi-074","text":"Ghi nhận hồ sơ số 9073. +84 973.345.678 dùng để xác nhận.","spans":[{"start":24,"end":39,"type":"PHONE"}]}
+{"id":"vi-075","text":"Ghi nhận hồ sơ số 9074. 079000000074 dùng để xác nhận.","spans":[{"start":24,"end":36,"type":"NATIONAL_ID"}]}
+{"id":"vi-076","text":"Ghi nhận hồ sơ số 9075. ORD-0900000075 dùng để xác nhận.","spans":[]}
+{"id":"vi-077","text":"Ghi nhận hồ sơ số 9076. 1900 6868 dùng để xác nhận.","spans":[]}
+{"id":"vi-078","text":"Ghi nhận hồ sơ số 9077. 999000000077 dùng để xác nhận.","spans":[]}
+{"id":"vi-079","text":"Thông tin giao kiện 9078 (delivery.78+note@desk.invalid).","spans":[{"start":26,"end":55,"type":"EMAIL"}]}
+{"id":"vi-080","text":"Thông tin giao kiện 9079 (+84 979.345.678).","spans":[{"start":26,"end":41,"type":"PHONE"}]}
+{"id":"vi-081","text":"Thông tin giao kiện 9080 (079000000080).","spans":[{"start":26,"end":38,"type":"NATIONAL_ID"}]}
+{"id":"vi-082","text":"Thông tin giao kiện 9081 (ORD-0900000081).","spans":[]}
+{"id":"vi-083","text":"Thông tin giao kiện 9082 (1900 6868).","spans":[]}
+{"id":"vi-084","text":"Thông tin giao kiện 9083 (999000000083).","spans":[]}
+{"id":"vi-085","text":"Đơn mẫu 9084, kiểm tra thông tin delivery.84+note@desk.invalid trước khi giao.","spans":[{"start":33,"end":62,"type":"EMAIL"}]}
+{"id":"vi-086","text":"Đơn mẫu 9085, kiểm tra thông tin +84 985.345.678 trước khi giao.","spans":[{"start":33,"end":48,"type":"PHONE"}]}
+{"id":"vi-087","text":"Đơn mẫu 9086, kiểm tra thông tin 079000000086 trước khi giao.","spans":[{"start":33,"end":45,"type":"NATIONAL_ID"}]}
+{"id":"vi-088","text":"Đơn mẫu 9087, kiểm tra thông tin ORD-0900000087 trước khi giao.","spans":[]}
+{"id":"vi-089","text":"Đơn mẫu 9088, kiểm tra thông tin 1900 6868 trước khi giao.","spans":[]}
+{"id":"vi-090","text":"Đơn mẫu 9089, kiểm tra thông tin 999000000089 trước khi giao.","spans":[]}
+{"id":"vi-091","text":"Liên hệ tại delivery.90+note@desk.invalid, lưu mã hồ sơ 9090.","spans":[{"start":12,"end":41,"type":"EMAIL"}]}
+{"id":"vi-092","text":"Liên hệ tại +84 991.345.678, lưu mã hồ sơ 9091.","spans":[{"start":12,"end":27,"type":"PHONE"}]}
+{"id":"vi-093","text":"Liên hệ tại 079000000092, lưu mã hồ sơ 9092.","spans":[{"start":12,"end":24,"type":"NATIONAL_ID"}]}
+{"id":"vi-094","text":"Liên hệ tại ORD-0900000093, lưu mã hồ sơ 9093.","spans":[]}
+{"id":"vi-095","text":"Liên hệ tại 1900 6868, lưu mã hồ sơ 9094.","spans":[]}
+{"id":"vi-096","text":"Liên hệ tại 999000000095, lưu mã hồ sơ 9095.","spans":[]}
+{"id":"vi-097","text":"Hồ sơ 9096 ghi dữ liệu «delivery.96+note@desk.invalid».","spans":[{"start":24,"end":53,"type":"EMAIL"}]}
+{"id":"vi-098","text":"Hồ sơ 9097 ghi dữ liệu «+84 997.345.678».","spans":[{"start":24,"end":39,"type":"PHONE"}]}
+{"id":"vi-099","text":"Hồ sơ 9098 ghi dữ liệu «079000000098».","spans":[{"start":24,"end":36,"type":"NATIONAL_ID"}]}
+{"id":"vi-100","text":"Hồ sơ 9099 ghi dữ liệu «ORD-0900000099».","spans":[]}
+{"id":"vi-101","text":"Hồ sơ 9100 ghi dữ liệu «1900 6868».","spans":[]}
+{"id":"vi-102","text":"Hồ sơ 9101 ghi dữ liệu «999000000101».","spans":[]}
+{"id":"vi-103","text":"Trong ghi chú bàn giao 9102: delivery.102+note@desk.invalid.","spans":[{"start":29,"end":59,"type":"EMAIL"}]}
+{"id":"vi-104","text":"Trong ghi chú bàn giao 9103: +84 903.345.678.","spans":[{"start":29,"end":44,"type":"PHONE"}]}
+{"id":"vi-105","text":"Trong ghi chú bàn giao 9104: 079000000104.","spans":[{"start":29,"end":41,"type":"NATIONAL_ID"}]}
+{"id":"vi-106","text":"Trong ghi chú bàn giao 9105: ORD-0900000105.","spans":[]}
+{"id":"vi-107","text":"Trong ghi chú bàn giao 9106: 1900 6868.","spans":[]}
+{"id":"vi-108","text":"Trong ghi chú bàn giao 9107: 999000000107.","spans":[]}
+{"id":"vi-109","text":"Ghi nhận hồ sơ số 9108. delivery.108+note@desk.invalid dùng để xác nhận.","spans":[{"start":24,"end":54,"type":"EMAIL"}]}
+{"id":"vi-110","text":"Ghi nhận hồ sơ số 9109. +84 909.345.678 dùng để xác nhận.","spans":[{"start":24,"end":39,"type":"PHONE"}]}
+{"id":"vi-111","text":"Ghi nhận hồ sơ số 9110. 079000000110 dùng để xác nhận.","spans":[{"start":24,"end":36,"type":"NATIONAL_ID"}]}
+{"id":"vi-112","text":"Ghi nhận hồ sơ số 9111. ORD-0900000111 dùng để xác nhận.","spans":[]}
+{"id":"vi-113","text":"Ghi nhận hồ sơ số 9112. 1900 6868 dùng để xác nhận.","spans":[]}
+{"id":"vi-114","text":"Ghi nhận hồ sơ số 9113. 999000000113 dùng để xác nhận.","spans":[]}
+{"id":"vi-115","text":"Thông tin giao kiện 9114 (delivery.114+note@desk.invalid).","spans":[{"start":26,"end":56,"type":"EMAIL"}]}
+{"id":"vi-116","text":"Thông tin giao kiện 9115 (+84 915.345.678).","spans":[{"start":26,"end":41,"type":"PHONE"}]}
+{"id":"vi-117","text":"Thông tin giao kiện 9116 (079000000116).","spans":[{"start":26,"end":38,"type":"NATIONAL_ID"}]}
+{"id":"vi-118","text":"Thông tin giao kiện 9117 (ORD-0900000117).","spans":[]}
+{"id":"vi-119","text":"Thông tin giao kiện 9118 (1900 6868).","spans":[]}
+{"id":"vi-120","text":"Thông tin giao kiện 9119 (999000000119).","spans":[]}
